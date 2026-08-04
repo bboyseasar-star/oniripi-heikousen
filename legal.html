@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>このアプリについて</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .legal-card{background:#fff;border:2px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:3vh 3vw;width:min(780px,94vw);max-height:92vh;display:flex;flex-direction:column;gap:1.5vh}
+    .legal-tabs{display:flex;gap:1vw}
+    .legal-tabs button{padding:1vh 1.5vw;border-radius:10px;background:var(--bg2);font-weight:700;min-height:44px}
+    .legal-tabs button[aria-selected="true"]{background:var(--fire);color:#fff}
+    .legal-panel{overflow:auto;line-height:1.7;font-size:1.8vh}
+    .legal-panel h2{font-size:1.15em;margin:1.1em 0 .35em}
+    .legal-panel p,.legal-panel ul{margin:.45em 0}
+    .legal-panel a{color:var(--fire-dark);text-decoration:underline}
+    #license-panel{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    .legal-panel[hidden]{display:none}
+  </style>
+</head>
+<body>
+  <main class="legal-card">
+    <a href="./">← ホーム画面に戻る</a>
+    <h1>このアプリについて</h1>
+    <div class="legal-tabs" role="tablist" aria-label="権利情報">
+      <button type="button" role="tab" aria-selected="true" aria-controls="notice-panel" id="notice-tab">利用条件・出典・プライバシー</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="license-panel" id="license-tab">ライセンス</button>
+    </div>
+    <section id="notice-panel" class="legal-panel" role="tabpanel" aria-labelledby="notice-tab"></section>
+    <section id="license-panel" class="legal-panel" role="tabpanel" aria-labelledby="license-tab" hidden></section>
+    <a href="./">← ホーム画面に戻る</a>
+  </main>
+  <script>
+    const $=id=>document.getElementById(id);
+    function appendInline(parent,text){
+      const link=/\[([^\]]+)\]\(([^)]+)\)/g;
+      let at=0,match;
+      while((match=link.exec(text))){
+        parent.append(document.createTextNode(text.slice(at,match.index)));
+        const a=document.createElement('a');
+        a.textContent=match[1];
+        a.href=match[2];
+        if(/^https?:\/\//.test(match[2])){a.target='_blank';a.rel='noopener'}
+        parent.append(a);
+        at=link.lastIndex;
+      }
+      parent.append(document.createTextNode(text.slice(at)));
+    }
+    function renderNotice(markdown){
+      const panel=$('notice-panel');
+      panel.replaceChildren();
+      let list=null;
+      for(const raw of markdown.split(/\r?\n/)){
+        const line=raw.trim();
+        if(!line){list=null;continue}
+        if(line.startsWith('# ')) continue;
+        if(line.startsWith('## ')){
+          list=null;
+          const h=document.createElement('h2');
+          h.textContent=line.slice(3);
+          panel.append(h);
+        }else if(line.startsWith('- ')){
+          if(!list){list=document.createElement('ul');panel.append(list)}
+          const li=document.createElement('li');
+          appendInline(li,line.slice(2));
+          list.append(li);
+        }else{
+          list=null;
+          const p=document.createElement('p');
+          appendInline(p,line);
+          panel.append(p);
+        }
+      }
+    }
+    function fetchText(path){
+      return fetch(path).then(response=>{
+        if(!response.ok) throw new Error(path+' '+response.status);
+        return response.text();
+      });
+    }
+    Promise.all([fetchText('NOTICE.md'),fetchText('LICENSE')])
+      .then(([notice,license])=>{
+        renderNotice(notice);
+        $('license-panel').textContent=license;
+      })
+      .catch(()=>{$('notice-panel').textContent='表示できませんでした。'});
+    for(const name of ['notice','license']){
+      $(name+'-tab').onclick=()=>{
+        for(const key of ['notice','license']){
+          $(key+'-tab').setAttribute('aria-selected',String(key===name));
+          $(key+'-panel').hidden=key!==name;
+        }
+      };
+    }
+  </script>
+</body>
+</html>
