@@ -1,4 +1,4 @@
-// main.js ── 鬼リピ 平行線と角マスター（単一数値入力・図形描画版）
+// main.js ── 平行線と角マスター（単一数値入力・図形描画版）
 'use strict';
 (function(){
 
@@ -221,7 +221,7 @@ function showResult(){
   const total=session.length, max=total*20;
   $('result-score').textContent=`${score} / ${max} 点`;
   const pass=score>=Math.ceil(max*0.8);
-  const msgs=pass?['🏆 おにリピ クリア！','🔥 完ぺき！平行線マスター！','⭐ すごい！この調子！']
+  const msgs=pass?['🏆 クリア！','🔥 完ぺき！平行線マスター！','⭐ すごい！この調子！']
                  :['📘 もう一回チャレンジ！','💪 おしい！復習しよう','🌱 まちがいは成長のチャンス'];
   $('result-badge').textContent=pick(msgs);
   if(pass) try{ burst(); }catch(_){}
