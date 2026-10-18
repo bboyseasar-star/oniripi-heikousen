@@ -46,14 +46,14 @@ function qCross(){
     hints: rel==='対頂角' ? [
       `向かい合った2つの角を <b>対頂角</b> というよ。`,
       `<b>対頂角は等しい</b>。だから x は ${kv}° と同じ大きさ。`,
-      `x ＝ <b>${ans}°</b>`
+      `<b>\\(x=${ans}^{\\circ}\\)</b>`
     ] : [
       `x と ${kv}° は、一直線の上でとなり合っているね。`,
       `一直線の角の和は <b>180°</b>。だから \\(x=180°-${kv}°\\)`,
-      `\\(180-${kv}=${ans}\\)　x ＝ <b>${ans}°</b>`
+      `\\(180-${kv}=${ans}\\)　<b>\\(x=${ans}^{\\circ}\\)</b>`
     ],
     solution: rel==='対頂角'
-      ? `対頂角は等しいから x＝${ans}°`
+      ? `対頂角は等しいから \\(x=${ans}^{\\circ}\\)`
       : `一直線の角だから \\(x=180°-${kv}°=${ans}°\\)`
   }, rel==='対頂角'
     ? '向かい合う角か、となり合う角かを先に確かめよう。向かい合う対頂角だけが等しい。'
@@ -91,15 +91,15 @@ function qParallel(){
     hints: (rel==='補角') ? [
       `x と ${kv}° は同じ交点でとなり合っているね。`,
       `一直線の角の和は <b>180°</b>。\\(x=180°-${kv}°\\)`,
-      `\\(180-${kv}=${ans}\\)　x ＝ <b>${ans}°</b>`
+      `\\(180-${kv}=${ans}\\)　<b>\\(x=${ans}^{\\circ}\\)</b>`
     ] : [
       `x と ${kv}° の位置関係は <b>${hintName}</b> だよ。`,
       `${hintRule}。だから x は ${kv}° と等しい。`,
-      `x ＝ <b>${ans}°</b>`
+      `<b>\\(x=${ans}^{\\circ}\\)</b>`
     ],
     solution: (rel==='補角')
       ? `一直線の角だから \\(x=180°-${kv}°=${ans}°\\)`
-      : `${hintRule}から、x＝${ans}°`
+      : `${hintRule}から、\\(x=${ans}^{\\circ}\\)`
   }, rel==='補角'
     ? '平行線の性質を使う前に、同じ交点でとなり合う角かを確認しよう。となり合う角の和は180°。'
     : '平行線では、2つの角の位置が同位角・錯角・対頂角のどれかを図でたどって確かめよう。');
@@ -132,7 +132,7 @@ function qTriInterior(){
     hints:[
       `三角形の <b>内角の和は 180°</b> だよ。`,
       `わかっている2つの角は ${map[shown[0]]}° と ${map[shown[1]]}°。\\(x=180°-${map[shown[0]]}°-${map[shown[1]]}°\\)`,
-      `\\(180-${map[shown[0]]}-${map[shown[1]]}=${ans}\\)　x ＝ <b>${ans}°</b>`
+      `\\(180-${map[shown[0]]}-${map[shown[1]]}=${ans}\\)　<b>\\(x=${ans}^{\\circ}\\)</b>`
     ],
     solution:`内角の和は180° → \\(x=180-${map[shown[0]]}-${map[shown[1]]}=${ans}°\\)`
   }, '三角形の内角は3つで180°。分かっている2つを足してから、180°から引こう。');
@@ -153,7 +153,7 @@ function qTriExterior(){
     hints:[
       `三角形の <b>外角</b>は、それととなり合わない <b>2つの内角の和</b>に等しいよ。`,
       `となり合わない内角は ${map[remote[0]]}° と ${map[remote[1]]}°。\\(x=${map[remote[0]]}°+${map[remote[1]]}°\\)`,
-      `\\(${map[remote[0]]}+${map[remote[1]]}=${ans}\\)　x ＝ <b>${ans}°</b>`
+      `\\(${map[remote[0]]}+${map[remote[1]]}=${ans}\\)　<b>\\(x=${ans}^{\\circ}\\)</b>`
     ],
     solution:`外角＝となり合わない2つの内角の和 → \\(${map[remote[0]]}+${map[remote[1]]}=${ans}°\\)`
   }, '外角にとなり合う内角は足さないよ。外角から離れた2つの内角を選ぼう。');
@@ -195,9 +195,9 @@ function qBowtie(){
     hints:[
       `三角形AEDで、∠AED＝180°−${A}°−${D}°＝${180-A-D}°。`,
       `∠CEB は ∠AED の <b>対頂角</b>だから、∠CEB＝${180-A-D}°。`,
-      `三角形CEBで x＝180°−${180-A-D}°−${B}°＝<b>${x}°</b>`
+      `三角形CEBで \\(x=180^{\\circ}-${180-A-D}^{\\circ}-${B}^{\\circ}\\)＝<b>\\(${x}^{\\circ}\\)</b>`
     ],
-    solution:`∠AED＝${180-A-D}°、対頂角で∠CEB＝${180-A-D}°、x＝180−${180-A-D}−${B}＝${x}°`
+    solution:`∠AED＝${180-A-D}°、対頂角で∠CEB＝${180-A-D}°、\\(x=180-${180-A-D}-${B}=${x}^{\\circ}\\)`
   }, '交点Eの角は、上の三角形で求めてから対頂角を使う。いきなり下の三角形だけで考えないようにしよう。');
 }
 // 矢じり形：へこんだ頂点にできる小さい外側の角 x ＝ 他の3角の和
@@ -215,7 +215,7 @@ function qBoomerang(){
     hints:[
       `求めるのは、へこんだ頂点に赤く示した <b>小さい外側の角</b>だよ。`,
       `補助線で2つの三角形に分けると、\\(x=${a}°+${b}°+${c}°\\) と分かる。`,
-      `\\(${a}+${b}+${c}=${x}\\)　x ＝ <b>${x}°</b>`
+      `\\(${a}+${b}+${c}=${x}\\)　<b>\\(x=${x}^{\\circ}\\)</b>`
     ],
     solution:`へこんだ頂点の小さい外側の角＝他の3角の和　\\(${a}+${b}+${c}=${x}°\\)`
   }, '赤いxは四角形の凹角ではなく、その外側の小さい角だよ。ほかの3角を足そう。');
@@ -233,10 +233,10 @@ function qZigzag(){
     hints:[
       `折れ曲がった点を通り、l・m に <b>平行な補助線</b>をひこう。`,
       `すると x は2つの錯角に分かれる。上が${al}°、下が${be}°。\\(x=${al}°+${be}°\\)`,
-      `\\(${al}+${be}=${x}\\)　x ＝ <b>${x}°</b>`
+      `\\(${al}+${be}=${x}\\)　<b>\\(x=${x}^{\\circ}\\)</b>`
     ],
     solution:`補助線をひくと錯角に分かれる　\\(x=${al}+${be}=${x}°\\)`
-  }, '平行線と平行な補助線を折れ曲がった点に引いて、xを2つの角に分けて考えよう。');
+  }, '平行線と平行な補助線を折れ曲がった点に引いて、\\(x\\) を2つの角に分けて考えよう。');
 }
 
 // 平行線の同側内角：和は180°
@@ -254,7 +254,7 @@ function qSameSideInterior(){
     hints:[
       `平行線にはさまれ、横切る線の <b>同じ側</b>にある2角を見つけよう。`,
       `平行線の同側内角の和は <b>180°</b>。\\(x=180°-${g}°\\)`,
-      `\\(180-${g}=${ans}\\)　x ＝ <b>${ans}°</b>`
+      `\\(180-${g}=${ans}\\)　<b>\\(x=${ans}^{\\circ}\\)</b>`
     ],
     solution:`同側内角の和は180°だから \\(x=180-${g}=${ans}°\\)`
   }, '同側内角は等しいとは限らないよ。平行線の同じ側にある内角の和が180°になる。');
@@ -273,7 +273,7 @@ function qParallelTriangle(){
     hints:[
       `上の ${b}° と三角形の左下の角は、平行線の <b>錯角</b>だから等しいよ。`,
       `三角形の内角は ${b}°、${c}°、x。和は <b>180°</b>。`,
-      `\\(x=180-${b}-${c}=${x}\\)　x ＝ <b>${x}°</b>`
+      `\\(x=180-${b}-${c}=${x}\\)　<b>\\(x=${x}^{\\circ}\\)</b>`
     ],
     solution:`錯角から左下の角は${b}°。三角形の内角の和より \\(x=180-${b}-${c}=${x}°\\)`
   }, '平行線の角を錯角で三角形へ移してから、内角の和を使おう。');
@@ -292,7 +292,7 @@ function qParallelTriangleExterior(){
     hints:[
       `上の ${b}° と三角形の左下の角は、平行線の <b>錯角</b>だから等しいよ。`,
       `三角形の外角は、となり合わない2つの内角の和。\\(x=${b}°+${a}°\\)`,
-      `\\(${b}+${a}=${x}\\)　x ＝ <b>${x}°</b>`
+      `\\(${b}+${a}=${x}\\)　<b>\\(x=${x}^{\\circ}\\)</b>`
     ],
     solution:`錯角から左下の角は${b}°。外角の性質より \\(x=${b}+${a}=${x}°\\)`
   }, '外角にとなり合う内角は足さないよ。離れた2つの内角を足そう。');
@@ -310,7 +310,7 @@ function qQuadrilateralExterior(){
     hints:[
       `四角形の内角の和は <b>360°</b>。左上の内角を求めよう。`,
       `左上の内角は \\(360-${p}-${p}-${top}=${top}°\\)。xとは一直線の角だよ。`,
-      `\\(x=180-${top}=${p}\\)　x ＝ <b>${p}°</b>`
+      `\\(x=180-${top}=${p}\\)　<b>\\(x=${p}^{\\circ}\\)</b>`
     ],
     solution:`四角形の内角は${top}°。一直線の角より \\(x=180-${top}=${p}°\\)`
   }, 'xは四角形の内角ではなく、辺を延長してできる外角。まず内角の和360°を使おう。');
@@ -325,7 +325,7 @@ function qSideParallelTriangle(){
     label:`下の図で \\(AB\\mathrel{/\\mkern-5mu/}CE\\) のとき、∠\\(x\\) の大きさを求めなさい。`,
     fig:{type:'sideParallelTriangle',a,b,c},answer:a,unit:'°',answerText:a+'°',
     reviewLabel:`三角形＋平行な半直線`,
-    hints:[`CE と AB は <b>平行</b>。ACを横切る1本の線として見よう。`,`∠\\(x\\) と ${a}° は、平行線にできる <b>錯角</b>だから等しい。`,`\\(x\\) ＝ <b>${a}°</b>`],
+    hints:[`CE と AB は <b>平行</b>。ACを横切る1本の線として見よう。`,`∠\\(x\\) と ${a}° は、平行線にできる <b>錯角</b>だから等しい。`,`<b>\\(x=${a}^{\\circ}\\)</b>`],
     solution:`\\(AB\\mathrel{/\\mkern-5mu/}CE\\) より錯角が等しいので、\\(x=${a}°\\)`
   }, '三角形の内角を全部計算しなくても、ABとCEの平行に注目すると錯角で直接求められる。');
 }
@@ -339,7 +339,7 @@ function qBrokenDifference(){
     label:`下の図で \\(l\\mathrel{/\\mkern-5mu/}m\\) のとき、折れ線がつくる ∠\\(x\\) の大きさを求めなさい。`,
     fig:{type:'brokenDifference',top,turn,x},answer:x,unit:'°',answerText:x+'°',
     reviewLabel:`平行線の折れ線（差）`,
-    hints:[`折れ点を通り、l・mに <b>平行な補助線</b>を引こう。`,`折れ点の ${turn}° は、上の ${top}° と x に分かれる。\\(${top}+x=${turn}\\)`,`\\(x=${turn}-${top}=${x}\\)　x ＝ <b>${x}°</b>`],
+    hints:[`折れ点を通り、l・mに <b>平行な補助線</b>を引こう。`,`折れ点の ${turn}° は、上の ${top}° と \\(x\\) に分かれる。\\(${top}+x=${turn}\\)`,`\\(x=${turn}-${top}=${x}\\)　<b>\\(x=${x}^{\\circ}\\)</b>`],
     solution:`補助線と錯角より \\(${top}+x=${turn}\\)。したがって \\(x=${x}°\\)`
   }, '折れ角をそのまま足さず、補助線で上の角と下の角に分けて差を求めよう。');
 }
@@ -353,7 +353,7 @@ function qBrokenExterior(){
     label:`下の図で \\(l\\mathrel{/\\mkern-5mu/}m\\) のとき、外角を使って ∠\\(x\\) の大きさを求めなさい。`,
     fig:{type:'brokenExterior',exterior,turn,x},answer:x,unit:'°',answerText:x+'°',
     reviewLabel:`平行線の折れ線（外角）`,
-    hints:[`下の ${exterior}° と一直線になる角は \\(180°-${exterior}°\\) だよ。`,`折れ点の ${turn}° は、x と \\(180°-${exterior}°\\) の和。`,`\\(x=${turn}-(180-${exterior})=${x}\\)　x ＝ <b>${x}°</b>`],
+    hints:[`下の ${exterior}° と一直線になる角は \\(180°-${exterior}°\\) だよ。`,`折れ点の ${turn}° は、\\(x\\) と \\(180°-${exterior}°\\) の和。`,`\\(x=${turn}-(180-${exterior})=${x}\\)　<b>\\(x=${x}^{\\circ}\\)</b>`],
     solution:`下の内側の角は${180-exterior}°。よって \\(x=${turn}-${180-exterior}=${x}°\\)`
   }, '外角をそのまま使わず、まず一直線の角で内側の角に直そう。');
 }
@@ -367,7 +367,7 @@ function qParallelTriangleBridge(){
     label:`下の図で \\(l\\mathrel{/\\mkern-5mu/}m\\) のとき、三角形の頂角 ∠\\(x\\) の大きさを求めなさい。`,
     fig:{type:'parallelTriangleBridge',base,exterior,x},answer:x,unit:'°',answerText:x+'°',
     reviewLabel:`平行線をまたぐ三角形`,
-    hints:[`下の ${exterior}° から、平行線の性質で三角形の右下の角を求めよう。`,`右下の角は \\(180°-${exterior}°\\)。三角形の内角の和を使おう。`,`\\(x=180-${base}-(180-${exterior})=${x}\\)　x ＝ <b>${x}°</b>`],
+    hints:[`下の ${exterior}° から、平行線の性質で三角形の右下の角を求めよう。`,`右下の角は \\(180°-${exterior}°\\)。三角形の内角の和を使おう。`,`\\(x=180-${base}-(180-${exterior})=${x}\\)　<b>\\(x=${x}^{\\circ}\\)</b>`],
     solution:`右下の角は${180-exterior}°。内角の和より \\(x=${exterior}-${base}=${x}°\\)`
   }, '下の外角を、平行線で三角形の右下の内角へ移してから内角の和を使おう。');
 }
@@ -381,7 +381,7 @@ function qTripleParallelTransversals(){
     label:`3本の平行線 \\(l\\mathrel{/\\mkern-5mu/}m\\mathrel{/\\mkern-5mu/}n\\) に2本の直線が交わるとき、∠\\(x\\) を求めなさい。`,
     fig:{type:'tripleParallel',a,b,x},answer:x,unit:'°',answerText:x+'°',
     reviewLabel:`3本の平行線＋2本の横断線`,
-    hints:[`中央の平行線 m によって、xを2つの角に分けて考えよう。`,`錯角により、xは ${a}° と ${b}° に分けられる。`,`\\(x=${a}+${b}=${x}\\)　x ＝ <b>${x}°</b>`],
+    hints:[`中央の平行線 m によって、\\(x\\) を2つの角に分けて考えよう。`,`錯角により、\\(x\\) は ${a}° と ${b}° に分けられる。`,`\\(x=${a}+${b}=${x}\\)　<b>\\(x=${x}^{\\circ}\\)</b>`],
     solution:`交点を通る平行線と錯角より \\(x=${a}+${b}=${x}°\\)`
   }, '3本を一度に追わず、交点を通る平行線でxを2つの錯角に分けよう。');
 }
@@ -433,7 +433,7 @@ function line(ctx,x1,y1,x2,y2,color,w,dash){
 function dot(ctx,x,y,color){ ctx.save(); ctx.fillStyle=color||COL_LINE; ctx.beginPath(); ctx.arc(x,y,3.5,0,Math.PI*2); ctx.fill(); ctx.restore(); }
 function txt(ctx,x,y,t,color,size,italic){
   ctx.save(); ctx.fillStyle=color||'#241f33';
-  ctx.font=`${italic?'italic ':''}700 ${size||15}px Outfit, sans-serif`;
+  ctx.font=`${italic?'italic ':''}700 ${size||17}px Outfit, sans-serif`;
   ctx.textAlign='center'; ctx.textBaseline='middle';
   ctx.lineWidth=5; ctx.lineJoin='round'; ctx.strokeStyle='#fbfcff';
   ctx.strokeText(t,x,y); ctx.fillText(t,x,y); ctx.restore();
